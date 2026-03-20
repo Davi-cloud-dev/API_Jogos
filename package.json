@@ -7,9 +7,10 @@
   },
   "name": "api_jogos",
   "version": "1.0.0",
-  "description": "",
+  "description": "API REST de jogos com filtros, ordenação e paginação.",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "dev": "nodemon index.js"
   },
   "keywords": [],
