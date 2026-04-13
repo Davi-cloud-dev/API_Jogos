@@ -40,18 +40,19 @@ API desenvolvida com Node.js e Express para listar e consultar uma lista de jogo
 8. No campo de URL, você pode inserir os endpoints da API que serão vistos a seguir.
 
 ## Como usar a API de Jogos
-### Home da API
+### Uso do GET
+#### Home da API
 ```
 GET http://localhost:3000
 ```
 
-### Listar todos os jogos
+#### Listar todos os jogos
 
 ```
 GET http://localhost:3000/produtos
 ```
 
-### Buscar por ID
+#### Buscar por ID
 
 ```
 GET http://localhost:3000/produtos/:id
@@ -65,7 +66,7 @@ http://localhost:3000/produtos/3
 
 ---
 
-### Filtrar por categoria
+#### Filtrar por categoria
 Usando a categoria RPG como exemplo:
 
 ```
@@ -74,7 +75,7 @@ GET http://localhost:3000/produtos?categoria=RPG
 
 ---
 
-### Ordenar resultados
+#### Ordenar resultados
 
 ```
 GET http://localhost:3000/produtos?ordem=nome
@@ -84,7 +85,7 @@ GET http://localhost:3000/produtos?ordem=nota&direcao=desc
 O primeiro ele ordena por nome, em ordem alfabética, o segundo ele ordena pela nota, mas faz isso de ordem decrescente. Os dois podem ser configuráveis como preferir
 ---
 
-### Paginação
+#### Paginação
 
 ```
 GET http://localhost:3000/produtos?pagina=1&limite=5
@@ -92,6 +93,25 @@ GET http://localhost:3000/produtos?pagina=1&limite=5
 
 Pega o produto da primeira página com o máximo de 5 jogos, também configurável como preferir
 ---
+
+### Uso do POST
+Cria um novo produto
+
+1. No Postman aberto, mude a categoria de "get" para "post"
+2. Coloque no campo de URL: http://localhost:3000/api/produtos
+3. Embaixo da URL, clique em "Body" e depois em "raw"
+4. Agora você pode colocar qualquer post que desejar, aqui está um exemplo de post:
+
+{
+  "nome": "Novo Jogo",
+  "preco": 100,
+  "categoria": ["Acao"],
+  "desenvolvedora": "Empresa X",
+  "ano": 2024,
+  "nota": 9.0
+}
+
+5. Ao usar o GET na aba de produtos, o jogo criado estará lá.
 
 ## Parâmetros disponíveis
 
@@ -109,6 +129,12 @@ Pega o produto da primeira página com o máximo de 5 jogos, também configuráv
 
 ## Observação
 O número da porta localhost default é 3000, mas caso você queira mudar isso, basta dentro do VSCode ir em "index.js" e mudar o número da terceira linha, o valor da constante "PORT". Outro detalhe importante é que caso mude o número da porta, os GETs visto acimas são para a porta 3000, então não se esqueça de mudá-los também.
+
+# Evidências
+
+As capturas de tela dos testes estão no arquivo TestesAPIREST.pdf.
+
+A collection do Postman está no arquivo postman_collection.json.
 
 # Tecnologias
 

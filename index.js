@@ -1,10 +1,10 @@
+
 const express = require('express');
 const app = express();
 const PORT = 3000; //Porta definida
 
 app.use(express.json());
 
-//Home
 app.get('/', (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.send(JSON.stringify({
@@ -32,6 +32,45 @@ let produtos = [
     { id: 14, nome: "Hollow Knight", desenvolvedora: "Team Cherry", ano: 2017, preco: 60, categoria: ["Indie_Metroidvania", "Metroidvania", "Plataforma"], nota: 9.4 },
     { id: 15, nome: "God of War", desenvolvedora: "Santa Monica Studio", ano: 2018, preco: 210, categoria: ["Acao", "Aventura", "Hack_and_Slash", "Narrativo"], nota: 9.6 }
 ];
+
+
+let proximoId = 16; // Controla próximo ID
+
+// POST /produtos - Criar novo produto
+app.post('/produtos', (req, res) => {
+    const { nome, preco, categoria, desenvolvedora, ano, nota } = req.body;
+
+    // Validação básica
+    if (
+        !nome ||
+        typeof preco !== 'number' ||
+        !categoria ||
+        !desenvolvedora ||
+        typeof ano !== 'number' ||
+        typeof nota !== 'number'
+    ) {
+        return res.status(400).json({
+            erro: "Dados inválidos. Envie: nome, preco (number), categoria, desenvolvedora, ano (number), nota (number)"
+        });
+    }
+
+    // Garante que categoria seja array
+    const categoriaArray = Array.isArray(categoria) ? categoria : [categoria];
+
+    const novoProduto = {
+        id: proximoId++,
+        nome,
+        preco,
+        categoria: categoriaArray,
+        desenvolvedora,
+        ano,
+        nota
+    };
+
+    produtos.push(novoProduto);
+
+    res.status(201).json(novoProduto);
+});
 
 // GET /produtos
 app.get('/produtos', (req, res) => {
